@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليلك V5.4 | DALEELAK</title>
+<meta name="theme-color" content="#071b18"><meta name="description" content="دليلك: منصة السفر والاستكشاف والتخطيط حول العالم">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#071b18;--panel:#102923;--panel2:#17372f;--gold:#d9b86c;--cream:#f4efe3;--muted:#a9b9b0;--line:#29483e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#285344 0,transparent 35%),var(--bg);color:var(--cream);font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#071b18ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.top{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:12px}.brand{font-size:25px;font-weight:900;color:var(--gold);white-space:nowrap}.brand small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);direction:ltr}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}.dev-shortcut{font-size:10px;padding:4px 6px;opacity:.45;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}.dev-shortcut:hover{opacity:1}.version{font-size:10px;letter-spacing:1px;color:var(--muted);white-space:nowrap;direction:ltr;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--cream);padding:10px 13px;border-radius:11px;font-weight:700;font:inherit}button:hover{border-color:var(--gold);color:var(--gold)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--gold);color:#15251f;border:0}
+.wrap{max-width:1180px;margin:auto;padding:25px 20px 55px}.view{display:none}.view.active{display:block}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel,.card{background:linear-gradient(145deg,#15372e,#0e241f);border:1px solid var(--line);border-radius:22px;padding:23px}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:bold}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.2;margin:12px 0}.hero p,.muted{color:var(--muted);line-height:1.8}.globe{font-size:95px;text-align:center;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;cursor:pointer;position:relative}.tile:hover{border-color:var(--gold);transform:translateY(-2px)}.tile .ico{font-size:27px}.tile h3{margin:9px 0 5px}.tile p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+
+h2{margin:0 0 12px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;background:#071b18;color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.result{margin-top:13px;background:#071b18;border:1px solid var(--line);border-radius:13px;padding:14px;line-height:1.9}.hint{font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.person{background:#091f1a;border:1px solid var(--line);border-radius:13px;padding:12px}.counter{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.counter button{padding:5px 12px}
+.chatbox{height:340px;overflow:auto;background:#071b18;border:1px solid var(--line);border-radius:13px;padding:12px}.msg{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:92%;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:var(--panel2);margin-left:auto}.user{background:#493d25;margin-right:auto}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.quick-grid button{font-size:12px;line-height:1.5;padding:9px 10px}
+.trip{border:1px solid var(--line);background:#091f1a;border-radius:14px;padding:14px;margin-top:10px}.trip-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;color:var(--muted);font-size:13px;line-height:1.7}.trip-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tag{border:1px solid var(--line);padding:5px 9px;border-radius:20px;color:var(--gold);font-size:11px}
+#map{height:360px;border-radius:14px;border:1px solid var(--line);margin-top:12px;z-index:1}.checklist label{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.checklist input{width:auto}
+.currency-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}.currency-value{font-size:clamp(27px,5vw,38px);color:var(--gold);font-weight:bold;margin:8px 0;direction:ltr;text-align:center}
+footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var(--muted);font-size:12px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}nav{display:flex;order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;margin:0}nav button{white-space:nowrap;font-size:12px;padding:8px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid,.formgrid,.people,.trip-meta{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.currency-grid{grid-template-columns:1fr}.top{padding:12px;flex-wrap:wrap}.brand{font-size:22px}.dev-shortcut{font-size:10px;padding:4px 6px;opacity:.45;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}.dev-shortcut:hover{opacity:1}.version{margin-inline-start:auto}.wrap{padding:16px 12px}.panel,.card{padding:17px}}
+
+/* DALEELAK V5 additions */
+.searchbar{display:flex;gap:8px;margin:18px 0}.searchbar input{flex:1}
+.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:15px}
+.country-card{background:#0b211c;border:1px solid var(--line);border-radius:16px;padding:13px;cursor:pointer;display:flex;gap:11px;align-items:center;text-align:start;color:var(--cream)}
+.country-card:hover{border-color:var(--gold);transform:translateY(-2px)}.country-card img{width:66px;height:46px;object-fit:cover;border-radius:7px;background:#203b32}
+.country-detail{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:start}.country-detail img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:#091f1a;border:1px solid var(--line);padding:11px;border-radius:12px}.stat small{display:block;color:var(--muted);margin-bottom:5px}
+.link-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.link-list a{color:var(--gold);border:1px solid var(--line);border-radius:9px;padding:9px;text-decoration:none}
+.note-warn{border:1px solid #806b39;background:#342d1a;color:#f3dfaa;border-radius:12px;padding:12px;line-height:1.8;margin-top:12px}
+@media(max-width:560px){.country-detail{grid-template-columns:1fr}.country-detail img{max-width:180px}.searchbar{flex-wrap:wrap}}
+</style></head>
+<body>
+<header><div class="top">
+ <div class="brand">دليلك <small>DALEELAK</small></div>
+ <nav>
+  <button onclick="show('home')">الرئيسية</button><button onclick="show('planner')">خطط رحلتك</button><button onclick="show('explore')">استكشف</button><button onclick="show('budget')">الميزانية</button><button onclick="show('trips')">بطاقة رحلتي</button><button onclick="show('packing')">شنطة سفري</button><button onclick="show('currency')">محول العملات</button><button onclick="show('countries');loadCountries()">دول العالم</button><button onclick="show('compare')">مقارنة الحجوزات</button><button onclick="show('emergency')">الطوارئ</button>
+ </nav>
+ <button class="dev-shortcut" onclick="show('developerLogin')" title="دخول المطور">🔐</button><span class="version">VERSION 5.4</span>
+</div></header>
+<main class="wrap">
+<section id="home" class="view active">
+ <div class="hero"><div class="panel"><span class="eyebrow">دليلك للسفر والاستكشاف</span><h1 data-ar="العالم بين يديك.">العالم بين يديك.</h1><p data-ar="استكشف الأماكن، خطط لرحلتك، واضبط تفاصيل سفرك في مكان واحد.">استكشف الأماكن، خطط لرحلتك، واضبط تفاصيل سفرك في مكان واحد.</p><div class="actions"><button class="primary" onclick="show('explore')">ابدأ الاستكشاف</button></div></div>
+ <div class="panel"><div class="globe">🌐</div><h2>رحلتك تبدأ من هنا</h2><p class="muted">وجهات، تخطيط، بطاقات رحلات، وتحويل عملات.</p></div></div>
+ <div class="grid">
+  <div class="tile" onclick="show('planner')"><div class="ico">🧭</div><h3>خطط رحلتك بالاختيارات</h3><p>اختر نوع الخدمة وتفضيلاتك لتحصل على إجابة وخطة مناسبة.</p></div>
+  <div class="tile" onclick="show('explore')"><div class="ico">🗺️</div><h3>استكشف العالم</h3><p>ابحث عن الأماكن واعرضها على الخريطة.</p></div>
+  <div class="tile" onclick="show('budget')"><div class="ico">💰</div><h3>ميزانية السفر</h3><p>أدخل تكاليفك الفعلية واحسب الإجمالي.</p></div>
+  <div class="tile" onclick="show('trips')"><div class="ico">🎫</div><h3>بطاقة رحلتي</h3><p>احفظ تفاصيل الرحلة والحجوزات والملاحظات.</p></div>
+  <div class="tile" onclick="show('packing')"><div class="ico">🧳</div><h3>شنطة سفري</h3><p>قائمة تجهيزات تفاعلية.</p></div>
+  <div class="tile" onclick="show('currency')"><div class="ico">💱</div><h3>محول العملات</h3><p>تحويل باستخدام أسعار مباشرة عند توفر الاتصال.</p></div>
+  <div class="tile" onclick="show('countries');loadCountries()"><div class="ico">🌍</div><h3>دول العالم</h3><p>ابحث عن الدول وتعرّف على عملاتها ومعلوماتها.</p></div>
+  <div class="tile" onclick="show('compare')"><div class="ico">✈️</div><h3>مقارنة الطيران والفنادق</h3><p>جهّز بحثًا للمقارنة وافتح مواقع البحث والحجز.</p></div>
+  <div class="tile" onclick="show('emergency')"><div class="ico">🚨</div><h3>دليل الطوارئ</h3><p>مصادر الطوارئ والسفارات والمساعدة الرسمية.</p></div>
+ </div>
+</section>
+
+<section id="planner" class="view"><div class="card">
+ <div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div>
+ <h2>🧭 مخطط الرحلة الذكي</h2>
+ <p class="muted">اختر نوع الخدمة ثم اختر تفضيلاتك. لا تحتاج لكتابة طلب طويل.</p>
+ <div class="field"><label>اختر نوع المساعدة</label>
+ <div class="grid" id="plannerCategories" style="margin-top:4px">
+  <button class="tile" onclick="choosePlan('family',this)">👨‍👩‍👧‍👦 السفر العائلي</button>
+  <button class="tile" onclick="choosePlan('hotel',this)">🏨 الفنادق وأماكن الإقامة</button>
+  <button class="tile" onclick="choosePlan('flight',this)">✈️ الطيران والحجوزات</button>
+  <button class="tile" onclick="choosePlan('visa',this)">🛂 التأشيرات ومتطلباتها</button>
+  <button class="tile" onclick="choosePlan('food',this)">🍽️ المطاعم</button>
+  <button class="tile" onclick="choosePlan('weather',this)">🌤️ الطقس</button>
+  <button class="tile" onclick="choosePlan('destination',this)">🏝️ الوجهات السياحية</button>
+  <button class="tile" onclick="choosePlan('saving',this)">💰 توفير الميزانية</button>
+  <button class="tile" onclick="choosePlan('safety',this)">🛡️ نصائح سلامة السفر</button>
+  <button class="tile" onclick="choosePlan('aircraft',this)">🛫 مواصفات الطائرة من الداخل</button>
+ </div></div>
+ <div class="formgrid" style="margin-top:16px">
+  <div class="field"><label>الوجهة أو الدولة</label><input id="planDestination" placeholder="مثال: اليابان أو لندن"></div>
+  <div class="field"><label>مدة الرحلة</label><select id="planDays"><option value="3">3 أيام</option><option value="5" selected>5 أيام</option><option value="7">أسبوع</option><option value="10">10 أيام</option><option value="14">أسبوعان</option><option value="21">3 أسابيع</option></select></div>
+  <div class="field"><label>عدد المسافرين</label><select id="planPeople"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7 أو أكثر</option></select></div>
+  <div class="field"><label>ميزانيتك الإجمالية</label><input id="planBudget" type="number" min="0" placeholder="مثال: 10000"></div>
+  <div class="field"><label>عملة الميزانية</label><select id="planCurrency"><option>SAR - ريال سعودي</option><option>AED - درهم إماراتي</option><option>USD - دولار أمريكي</option><option>EUR - يورو</option><option>GBP - جنيه إسترليني</option><option>EGP - جنيه مصري</option><option>TRY - ليرة تركية</option></select></div>
+  <div class="field"><label>نوع الرحلة</label><select id="planStyle"><option>عائلية</option><option>اقتصادية</option><option>متوسطة</option><option>مريحة وفاخرة</option><option>مغامرات وطبيعة</option><option>تسوق وترفيه</option></select></div>
+ </div>
+ <div id="planChoicesWrap" class="field" style="margin-top:14px"><label>اختر تفضيلك</label><select id="planChoice"><option value="">اختر نوع المساعدة بالأعلى أولًا</option></select></div>
+ <div id="aircraftFields" class="formgrid" style="display:none;margin-top:12px">
+  <div class="field"><label>شركة الطيران (اختياري)</label><input id="airlineName" placeholder="مثال: الخطوط السعودية"></div>
+  <div class="field"><label>رقم الرحلة (اختياري)</label><input id="airlineFlightNo" placeholder="مثال: SV123"></div>
+  <div class="field"><label>درجة السفر</label><select id="cabinClass"><option>اقتصادية</option><option>اقتصادية مميزة</option><option>أعمال</option><option>أولى</option></select></div>
+  <div class="field"><label>ما الذي تريد معرفته داخل الطائرة؟</label><select id="cabinQuestion"><option>هل توجد شاشة ترفيه لكل مقعد؟</option><option>هل تقدم وجبات ومشروبات؟</option><option>هل يوجد واي فاي ومقابس شحن؟</option><option>مساحة المقاعد والراحة</option><option>كل ما سبق</option></select></div>
+ </div>
+ <div class="actions"><button class="primary" id="planSubmit" onclick="submitPlan()">اعرض لي الإجابة والخطة</button><button onclick="show('budget')">حاسبة الميزانية</button><button onclick="show('currency')">محول العملات</button><button onclick="show('countries');loadCountries()">دول العالم</button><button onclick="show('compare')">مقارنة الحجوزات</button><button onclick="show('emergency')">الطوارئ</button></div>
+ <div id="planAnswer" class="result">اختر نوع المساعدة وتفضيلاتك، ثم اضغط «اعرض لي الإجابة والخطة».</div>
+ <p class="hint">الموقع لا ينفذ حجوزات فعلية. أسعار الرحلات والفنادق وسعر الصرف والطقس ومتطلبات التأشيرة تحتاج تحققًا من مزود الخدمة أو المصدر الرسمي. مواصفات الطائرة تختلف حسب الرحلة والطائرة الفعلية.</p>
+</div></section>
+
+<section id="explore" class="view"><div class="card"><div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div><h2>استكشف الأماكن 🗺️</h2><p class="muted">اكتب اسم مكان أو مدينة. البحث والخريطة يحتاجان اتصال إنترنت.</p>
+ <div class="formgrid"><div class="field"><label>المكان</label><input id="place" placeholder="جدة، دبي، باريس"></div><div class="field"><label>نوع البحث</label><select id="placeType"><option>أي مكان</option><option>مدينة</option><option>مطعم</option><option>متحف</option><option>حديقة</option></select></div></div>
+ <div class="actions"><button class="primary" onclick="findPlace()">ابحث واعرض على الخريطة</button></div><div id="placeStatus" class="result">اكتب مكانًا ثم اضغط بحث.</div><div id="map"></div><p class="hint">تستخدم الخريطة OpenStreetMap وخدمة بحث جغرافية خارجية.</p></div></section>
+
+<section id="budget" class="view"><div class="card"><div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div><h2>حاسبة ميزانية السفر 💰</h2>
+ <div class="formgrid"><div class="field"><label>الوجهة</label><input id="dest" placeholder="دبي"></div><div class="field"><label>العملة</label><select id="budCur"><option>SAR</option><option>AED</option><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+ <div class="field"><label>المبلغ المتوفر (اختياري)</label><input id="funds" type="number" min="0" placeholder="8000"></div><div class="field"><label>عدد الأيام</label><input id="days" type="number" min="1" value="5"></div>
+ <div class="field"><label>تكلفة الطيران/النقل</label><input class="cost" id="cTransport" type="number" min="0" value="0"></div><div class="field"><label>الإقامة</label><input class="cost" id="cStay" type="number" min="0" value="0"></div><div class="field"><label>الطعام</label><input class="cost" id="cFood" type="number" min="0" value="0"></div><div class="field"><label>المواصلات المحلية</label><input class="cost" id="cLocal" type="number" min="0" value="0"></div><div class="field"><label>الأنشطة والتسوق</label><input class="cost" id="cActivities" type="number" min="0" value="0"></div><div class="field"><label>مصاريف أخرى</label><input class="cost" id="cOther" type="number" min="0" value="0"></div></div>
+ <h3>المسافرون</h3><div class="people"><div class="person">👨 <b>بالغون</b><div class="counter"><button onclick="count('adults',-1)">−</button><b id="adults">1</b><button onclick="count('adults',1)">+</button></div></div><div class="person">🧒 <b>أطفال</b><div class="counter"><button onclick="count('kids',-1)">−</button><b id="kids">0</b><button onclick="count('kids',1)">+</button></div><input id="kidAge" type="number" min="0" max="17" placeholder="عمر الطفل"></div><div class="person">👶 <b>رضع</b><div class="counter"><button onclick="count('babies',-1)">−</button><b id="babies">0</b><button onclick="count('babies',1)">+</button></div><input id="babyAge" type="number" min="0" max="23" placeholder="العمر بالأشهر"></div></div>
+ <div class="actions"><button class="primary" onclick="calcBudget()">احسب التكلفة الفعلية المدخلة</button></div><div id="budgetResult" class="result">أدخل أسعارًا فعلية في الخانات؛ لن نخترع أسعار طيران أو فنادق.</div><p class="hint">هذه الحاسبة تجمع الأرقام التي تدخلها أنت.</p></div></section>
+
+
+
+<section id="trips" class="view"><div class="card"><div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div><h2>بطاقة رحلتي 🎫</h2><p class="muted">أنشئ بطاقة كاملة لكل رحلة، وعدّلها أو احذفها متى شئت.</p>
+ <input type="hidden" id="editId"><div class="formgrid">
+ <div class="field"><label>اسم الرحلة</label><input id="tripName" placeholder="رحلة الصيف"></div><div class="field"><label>الوجهة</label><input id="tripTo" placeholder="باريس، فرنسا"></div>
+ <div class="field"><label>مدينة المغادرة</label><input id="tripFrom" placeholder="جدة"></div><div class="field"><label>عدد المسافرين</label><input id="travellers" type="number" min="1" value="1"></div>
+ <div class="field"><label>تاريخ الذهاب</label><input id="tripDate" type="date"></div><div class="field"><label>تاريخ العودة</label><input id="returnDate" type="date"></div>
+ <div class="field"><label>شركة الطيران</label><input id="tripAirline"></div><div class="field"><label>رقم الرحلة</label><input id="flight"></div>
+ <div class="field"><label>مرجع الحجز</label><input id="bookingRef"></div><div class="field"><label>الفندق أو السكن</label><input id="hotel"></div>
+ <div class="field"><label>تاريخ دخول السكن</label><input id="checkIn" type="date"></div><div class="field"><label>تاريخ مغادرة السكن</label><input id="checkOut" type="date"></div>
+ <div class="field"><label>معلومات إضافية للحجز</label><input id="contact"></div><div class="field"><label>حالة الرحلة</label><select id="tripStatus"><option>مخطط لها</option><option>تم الحجز</option><option>مكتملة</option><option>ملغاة</option></select></div>
+ <div class="field" style="grid-column:1/-1"><label>ملاحظات</label><textarea id="tripNotes" placeholder="مواعيد مهمة أو تفاصيل إضافية..."></textarea></div></div>
+ <div class="actions"><button class="primary" onclick="saveTrip()" id="saveTripBtn">حفظ بطاقة الرحلة</button><button onclick="clearTripForm()">تفريغ الحقول</button></div><div class="result"><b>رحلاتي المحفوظة</b><div id="tripList"></div></div>
+ <p class="hint">تحفظ الرحلات محليًا على هذا الجهاز والمتصفح فقط. لا تحفظ بيانات بطاقات بنكية أو كلمات مرور.</p></div></section>
+
+<section id="packing" class="view"><div class="card"><div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div><h2>🧳 شنطة سفري</h2><p class="muted">علّم على الأشياء التي جهزتها. يتم حفظ القائمة على جهازك.</p><div id="packingList" class="checklist"></div><div class="actions"><button onclick="resetPacking()">إعادة ضبط القائمة</button><span id="packingCount" class="tag"></span></div></div></section>
+
+<section id="currency" class="view"><div class="card"><div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div><h2>💱 محول العملات</h2><p class="muted">أدخل المبلغ واختر العملتين بوضوح، ويمكنك تبديلهما بزر واحد.</p>
+ <div class="field"><label>المبلغ المراد تحويله</label><input id="amount" type="number" min="0" step="any" value="100"></div>
+ <div class="currency-grid" style="margin-top:12px"><div class="field"><label>من العملة</label><select id="base"></select></div><button onclick="swapCurrencies()" title="تبديل العملتين">⇄ تبديل</button><div class="field"><label>إلى العملة</label><select id="target"></select></div></div>
+ <div class="actions"><button class="primary" id="convertBtn" onclick="convert()">تحويل العملات</button></div><div id="currencyResult" class="result" style="text-align:center">ستظهر النتيجة هنا بعد الضغط على التحويل.</div><p class="hint">السعر تقريبي من مصدر أسعار خارجي ولا يشمل رسوم البنوك أو الصرافة.</p></div></section>
+
+<section id="countries" class="view"><div class="card"><div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div><h2>🌍 موسوعة دول العالم</h2><p class="muted">ابحث باسم الدولة بالعربية أو الإنجليزية، أو صفِّ الدول حسب القارة. تحتاج البيانات إلى اتصال إنترنت عند أول تحميل.</p>
+ <div class="formgrid"><div class="field"><label>ابحث عن دولة</label><input id="countrySearch" placeholder="مثال: سريلانكا أو Sri Lanka" oninput="renderCountryList()"></div><div class="field"><label>القارة</label><select id="continentFilter" onchange="renderCountryList()"><option value="">كل القارات</option><option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option></select></div></div>
+ <div class="actions"><button class="primary" onclick="loadCountries(true)">تحديث قائمة الدول</button><span id="countryCount" class="tag">جاري التحميل...</span></div><div id="countryList" class="country-grid"></div><div id="countryDetail" class="result" style="display:none"></div>
+ <p class="hint">المصدر: REST Countries. قد تتغير البيانات الرسمية، خصوصًا متطلبات الدخول والتأشيرات، لذا تحقق من الجهات الحكومية قبل السفر.</p></div></section>
+
+<section id="compare" class="view"><div class="card"><div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div><h2>✈️ مقارنة الطيران والفنادق</h2><p class="muted">جهّز بحثًا موحدًا وافتح مواقع مقارنة الأسعار. الأسعار والتوفر النهائيان يظهران لدى مزود الحجز.</p>
+ <div class="formgrid"><div class="field"><label>مدينة المغادرة</label><input id="cmpFrom" placeholder="جدة"></div><div class="field"><label>الوجهة</label><input id="cmpTo" placeholder="كولومبو"></div><div class="field"><label>تاريخ الذهاب</label><input id="cmpDepart" type="date"></div><div class="field"><label>تاريخ العودة</label><input id="cmpReturn" type="date"></div><div class="field"><label>عدد المسافرين</label><input id="cmpGuests" type="number" min="1" value="1"></div><div class="field"><label>عدد الغرف</label><input id="cmpRooms" type="number" min="1" value="1"></div></div>
+ <div class="actions"><button class="primary" onclick="openFlightSearch()">ابحث عن رحلات الطيران</button><button onclick="openHotelSearch()">ابحث عن الفنادق</button></div><div id="compareLinks" class="result">أدخل الوجهة والتواريخ لفتح نتائج البحث.</div><div class="note-warn">هذه النسخة تفتح مواقع مقارنة وبحث خارجية، ولا تعرض أسعارًا حية داخل دليلك ولا تنفذ الحجز. لا تدخل بيانات الدفع إلا في موقع الحجز الرسمي الذي تختاره.</div></div></section>
+
+<section id="emergency" class="view"><div class="card"><div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div><h2>🚨 دليل الطوارئ والسفر الآمن</h2><p class="muted">روابط رسمية تساعدك في الوصول إلى المساعدة. أرقام الطوارئ تختلف حسب الدولة ويجب التأكد منها محليًا.</p>
+ <div class="formgrid"><div class="field"><label>الدولة التي تسافر إليها</label><input id="emCountry" placeholder="مثال: سريلانكا"></div><div class="field"><label>جنسيتك / بلد إقامتك</label><input id="emNationality" placeholder="مثال: السعودية"></div></div>
+ <div class="grid"><div class="tile"><div class="ico">🏛️</div><h3>السفارات والقنصليات</h3><p>اعثر على بعثة بلدك عبر دليل وزارة الخارجية.</p><button onclick="openEmergencyLink('embassy')">فتح دليل السفارات</button></div><div class="tile"><div class="ico">🆘</div><h3>أرقام الطوارئ</h3><p>ابحث عن أرقام الشرطة والإسعاف والإطفاء في وجهتك.</p><button onclick="openEmergencyLink('emergency')">البحث عن أرقام الطوارئ</button></div><div class="tile"><div class="ico">🏥</div><h3>المستشفيات</h3><p>اعثر على أقرب مستشفى أو مركز طبي.</p><button onclick="openEmergencyLink('hospital')">البحث عن مستشفيات</button></div></div>
+ <div class="link-list"><a href="https://www.mofa.gov.sa/" target="_blank" rel="noopener">وزارة الخارجية السعودية</a><a href="https://www.moh.gov.sa/" target="_blank" rel="noopener">وزارة الصحة السعودية</a><a href="https://www.visitsaudi.com/" target="_blank" rel="noopener">روح السعودية</a></div>
+ <div class="note-warn"><b>في حالة الخطر الفوري:</b> اتصل برقم الطوارئ المحلي فورًا، واطلب مساعدة موظفي الفندق أو المطار. لا تعتمد على هذه الصفحة بدل خدمات الطوارئ. احفظ عنوان سكنك وبيانات التأمين ونسخة آمنة من وثائقك.</div></div></section>
+
+<section id="developerLogin" class="view">
+ <div class="card">
+  <div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div>
+  <h2>🔐 دخول المطور</h2>
+  <p class="muted">أدخل الرمز المكوّن من أربع خانات.</p>
+  <div class="formgrid" style="grid-template-columns:repeat(4,minmax(0,1fr));max-width:320px">
+   <input id="devPin1" maxlength="1" inputmode="numeric" placeholder="0">
+   <input id="devPin2" maxlength="1" inputmode="numeric" placeholder="0">
+   <input id="devPin3" maxlength="1" inputmode="numeric" placeholder="0">
+   <input id="devPin4" maxlength="1" inputmode="numeric" placeholder="0">
+  </div>
+  <button class="primary" onclick="unlockDeveloper()">دخول</button>
+  <p id="devMessage" class="hint"></p>
+ </div>
+</section>
+<section id="developer" class="view">
+ <div class="card">
+  <div class="actions"><button onclick="show('home')">← رجوع للرئيسية</button></div>
+  <h2>🛠️ لوحة المطور</h2>
+  <p>مرحبًا بك في صفحة المطور في دليلك.</p>
+  <p class="muted">سيتم إضافة أدوات إدارة الموقع هنا لاحقًا.</p>
+ </div>
+</section>
+
+</main><footer>دليلك DALEELAK · VERSION 5.4 · استكشف العالم بطريقتك</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+counts={adults:1,kids:0,babies:0},map=null,marker=null;
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));if(id==='explore')setTimeout(()=>{initMap();if(map)map.invalidateSize()},300);if(id==='countries')loadCountries();window.scrollTo({top:0,behavior:'smooth'});}
+
+
+
+function count(k,d){counts[k]=Math.max(0,counts[k]+d);document.getElementById(k).textContent=counts[k];}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function initMap(){if(map){setTimeout(()=>map.invalidateSize(),100);return}if(!window.L){document.getElementById('placeStatus').textContent='مكتبة الخريطة لم تُحمّل. تحقق من الإنترنت.';return}try{map=L.map('map',{preferCanvas:true}).setView([24.5,45],4);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(map);setTimeout(()=>map.invalidateSize(),180)}catch(e){document.getElementById('placeStatus').textContent='تعذر تشغيل الخريطة.';map=null}}
+async function findPlace(){let q=document.getElementById('place').value.trim(),s=document.getElementById('placeStatus');if(!q){s.textContent='اكتب اسم المكان أولًا.';return}s.textContent='جارٍ البحث عن المكان...';try{let r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q='+encodeURIComponent(q));if(!r.ok)throw Error();let data=await r.json();if(!data.length){s.textContent='لم نعثر على نتيجة. جرّب كتابة الاسم مع الدولة.';return}initMap();let p=data[0],lat=+p.lat,lon=+p.lon;map.setView([lat,lon],13);if(marker)map.removeLayer(marker);marker=L.marker([lat,lon]).addTo(map).bindPopup(p.display_name).openPopup();s.innerHTML='<b>'+escapeHtml(p.display_name)+'</b><br>الإحداثيات: '+lat.toFixed(5)+', '+lon.toFixed(5)}catch(e){s.textContent='تعذر الاتصال بخدمة البحث. تحقق من الإنترنت ثم أعد المحاولة.'}}
+function calcBudget(){let ids=['cTransport','cStay','cFood','cLocal','cActivities','cOther'],vals=ids.map(id=>Math.max(0,Number(document.getElementById(id).value)||0)),sum=vals.reduce((a,b)=>a+b,0),fund=document.getElementById('funds').value,days=Math.max(1,Number(document.getElementById('days').value)||1),people=counts.adults+counts.kids+counts.babies,cur=document.getElementById('budCur').value,names=['النقل/الطيران','الإقامة','الطعام','المواصلات المحلية','الأنشطة والتسوق','أخرى'];let out=names.map((n,i)=>n+': '+vals[i].toFixed(2)+' '+cur).join('<br>');out+='<hr><b>الإجمالي: '+sum.toFixed(2)+' '+cur+'</b><br>المسافرون: '+people+' · الأيام: '+days+'<br>المتوسط اليومي: '+(sum/days).toFixed(2)+' '+cur;if(fund!=='')out+='<br>المبلغ المتوفر: '+Number(fund).toFixed(2)+' '+cur+'<br><b>'+(Number(fund)>=sum?'المبلغ يغطي التكاليف المدخلة.':'المبلغ أقل من التكاليف المدخلة بمقدار '+(sum-Number(fund)).toFixed(2)+' '+cur)+'</b>';document.getElementById('budgetResult').innerHTML=out;}
+const tripFields=['tripName','tripTo','tripFrom','travellers','tripDate','returnDate','tripAirline','flight','bookingRef','hotel','checkIn','checkOut','contact','tripStatus','tripNotes'];
+function getTrips(){try{return JSON.parse(localStorage.getItem('daleelakTrips')||'[]')}catch(e){return[]}}
+function saveTrip(){let t={};tripFields.forEach(k=>t[k]=document.getElementById(k).value.trim());if(!t.tripTo){alert('اكتب الوجهة أولًا.');return}if(t.tripDate&&t.returnDate&&t.returnDate<t.tripDate){alert('تاريخ العودة يجب أن يكون بعد تاريخ الذهاب.');return}t.id=document.getElementById('editId').value||String(Date.now());let a=getTrips(),i=a.findIndex(x=>x.id===t.id);if(i>=0)a[i]=t;else a.unshift(t);localStorage.setItem('daleelakTrips',JSON.stringify(a));clearTripForm();renderTrips();}
+function clearTripForm(){document.getElementById('editId').value='';tripFields.forEach(k=>{if(k==='travellers')document.getElementById(k).value=1;else if(k==='tripStatus')document.getElementById(k).value='مخطط لها';else document.getElementById(k).value=''});document.getElementById('saveTripBtn').textContent='حفظ بطاقة الرحلة'}
+function editTrip(id){let t=getTrips().find(x=>x.id===id);if(!t)return;tripFields.forEach(k=>document.getElementById(k).value=t[k]||'');document.getElementById('editId').value=id;document.getElementById('saveTripBtn').textContent='حفظ التعديلات';window.scrollTo({top:0,behavior:'smooth'});}
+function deleteTrip(id){if(!confirm('هل تريد حذف بطاقة الرحلة؟'))return;localStorage.setItem('daleelakTrips',JSON.stringify(getTrips().filter(t=>t.id!==id)));renderTrips();}
+function renderTrips(){let a=getTrips(),el=document.getElementById('tripList');if(!a.length){el.innerHTML='<p class="muted">لا توجد رحلات محفوظة حتى الآن.</p>';return}el.innerHTML=a.map(t=>`<article class="trip"><h3>🎫 ${escapeHtml(t.tripName||'رحلة بدون اسم')}</h3><div class="trip-meta"><div>📍 الوجهة: ${escapeHtml(t.tripTo||'—')}</div><div>🛫 المغادرة: ${escapeHtml(t.tripFrom||'—')}</div><div>📅 الذهاب: ${escapeHtml(t.tripDate||'—')}</div><div>📅 العودة: ${escapeHtml(t.returnDate||'—')}</div><div>👥 المسافرون: ${escapeHtml(t.travellers||'1')}</div><div>✈️ الطيران: ${escapeHtml(t.tripAirline||'—')} ${escapeHtml(t.flight||'')}</div><div>🏨 السكن: ${escapeHtml(t.hotel||'—')}</div><div>🗓️ الإقامة: ${escapeHtml(t.checkIn||'—')} إلى ${escapeHtml(t.checkOut||'—')}</div><div>🔖 مرجع الحجز: ${escapeHtml(t.bookingRef||'—')}</div><div>الحالة: <span class="tag">${escapeHtml(t.tripStatus||'مخطط لها')}</span></div></div>${t.tripNotes?'<p class="muted">ملاحظات: '+escapeHtml(t.tripNotes)+'</p>':''}<div class="trip-actions"><button onclick="editTrip('${escapeHtml(t.id)}')">تعديل</button><button onclick="deleteTrip('${escapeHtml(t.id)}')">حذف</button></div></article>`).join('')}
+const packItems=['جواز السفر والهوية','التأشيرة والتذاكر','المحفظة ووسائل الدفع','الهاتف والشاحن','ملابس مناسبة للطقس','مستلزمات النظافة','الأدوية الشخصية المسموح بها','حجوزات الفندق والنقل'];
+function renderPacking(){let done=JSON.parse(localStorage.getItem('daleelakPacking')||'[]');packingList.innerHTML=packItems.map((x,i)=>`<label><input type="checkbox" ${done.includes(i)?'checked':''} onchange="togglePack(${i},this.checked)"> ${x}</label>`).join('');packingCount.textContent=done.length+' / '+packItems.length+' مكتمل'}
+function togglePack(i,v){let a=JSON.parse(localStorage.getItem('daleelakPacking')||'[]');a=v?[...new Set([...a,i])]:a.filter(x=>x!==i);localStorage.setItem('daleelakPacking',JSON.stringify(a));renderPacking()}
+function resetPacking(){localStorage.removeItem('daleelakPacking');renderPacking()}
+const currencies={SAR:'ريال سعودي',AED:'درهم إماراتي',USD:'دولار أمريكي',EUR:'يورو',GBP:'جنيه إسترليني',EGP:'جنيه مصري',KWD:'دينار كويتي',BHD:'دينار بحريني',QAR:'ريال قطري',OMR:'ريال عماني',JOD:'دينار أردني',TRY:'ليرة تركية',JPY:'ين ياباني',INR:'روبية هندية',CHF:'فرنك سويسري',CAD:'دولار كندي',AUD:'دولار أسترالي'};
+async function fillCurrencies(){
+ let all={...currencies};
+ try{const r=await fetch('https://open.er-api.com/v6/latest/SAR');const d=await r.json();if(d.result==='success')Object.keys(d.rates||{}).forEach(c=>{if(!all[c])all[c]=c+' (عملة عالمية)'});}
+ catch(e){/* keep built-in fallback list */}
+ const opts=Object.entries(all).sort((a,b)=>a[0].localeCompare(b[0])).map(([c,n])=>`<option value="${c}">${c} — ${n}</option>`).join('');
+ base.innerHTML=opts;target.innerHTML=opts;base.value='SAR';target.value='LKR' in all?'LKR':'USD';
+}
+function swapCurrencies(){let x=base.value;base.value=target.value;target.value=x;convert()}
+async function convert(){let amount=Number(document.getElementById('amount').value),b=base.value,t=target.value,out=document.getElementById('currencyResult'),btn=document.getElementById('convertBtn');if(!Number.isFinite(amount)||amount<0){out.textContent='أدخل مبلغًا صحيحًا.';return}if(b===t){out.innerHTML='<div class="currency-value">'+amount.toLocaleString()+' '+t+'</div><div>العملتان متطابقتان.</div>';return}out.textContent='جارٍ جلب سعر الصرف...';btn.disabled=true;try{let r=await fetch('https://open.er-api.com/v6/latest/'+encodeURIComponent(b));if(!r.ok)throw Error();let d=await r.json();if(d.result!=='success'||!d.rates?.[t])throw Error();let rate=d.rates[t],value=amount*rate;out.innerHTML='<div>الناتج التقريبي</div><div class="currency-value">'+value.toLocaleString(undefined,{maximumFractionDigits:2})+' '+t+'</div><div>'+amount.toLocaleString()+' '+b+' × '+rate.toFixed(6)+'</div><div class="hint">آخر تحديث: '+escapeHtml(d.time_last_update_utc||'غير متاح')+'</div>'}catch(e){out.textContent='تعذر جلب سعر الصرف. تحقق من الإنترنت وحاول لاحقًا.'}finally{btn.disabled=false}}
+
+const planOptions={
+ family:[['kids','أنشطة مناسبة للأطفال'],['relax','رحلة هادئة للعائلة'],['mixed','مزيج ترفيه وطبيعة'],['access','احتياجات كبار السن وسهولة التنقل']],
+ hotel:[['budget','فندق اقتصادي ونظيف'],['family','غرفة أو جناح عائلي'],['central','موقع قريب من المعالم'],['resort','منتجع ومرافق ترفيهية']],
+ flight:[['cheap','أقل سعر مع توقف مقبول'],['direct','رحلة مباشرة'],['baggage','الأمتعة والوزن المسموح'],['seats','اختيار المقاعد والراحة']],
+ visa:[['requirements','قائمة المتطلبات والوثائق'],['process','خطوات التقديم'],['time','مدة المعالجة المتوقعة'],['official','طريقة التحقق من المصدر الرسمي']],
+ food:[['local','الأكلات المحلية'],['family','مطاعم مناسبة للعائلات'],['budget','خيارات بأسعار اقتصادية'],['diet','خيارات حسب المتطلبات الغذائية']],
+ weather:[['forecast','كيف أتحقق من توقعات الطقس؟'],['clothes','الملابس المناسبة للموسم'],['bestseason','أفضل موسم للزيارة'],['activities','أنشطة مناسبة للطقس']],
+ destination:[['first','وجهات مناسبة للمرة الأولى'],['nature','طبيعة ومناظر'],['city','مدن وتسوق وترفيه'],['family','أفضل وجهات للعائلات']],
+ saving:[['plan','توزيع الميزانية على الرحلة'],['flights','توفير تكلفة الطيران'],['stay','توفير تكلفة السكن'],['daily','تحديد مصروف يومي']],
+ safety:[['documents','حماية الوثائق والحجوزات'],['health','الاستعداد الصحي العام'],['transport','التنقل الآمن'],['emergency','الاستعداد للطوارئ']],
+ aircraft:[['screen','الشاشات والترفيه'],['meals','الأكل والمشروبات'],['wifi','الواي فاي والشحن'],['comfort','المقاعد والمساحة'],['all','كل مواصفات المقصورة']]
+};
+const planLabels={family:'السفر العائلي',hotel:'الفنادق وأماكن الإقامة',flight:'الطيران والحجوزات',visa:'التأشيرات ومتطلباتها',food:'المطاعم',weather:'الطقس',destination:'الوجهات السياحية',saving:'توفير ميزانية السفر',safety:'نصائح سلامة السفر',aircraft:'مواصفات الطائرة من الداخل'};
+let selectedPlan='';
+function choosePlan(key,button){
+ selectedPlan=key;
+ document.querySelectorAll('#plannerCategories .tile').forEach(b=>{b.style.borderColor='var(--line)';b.style.background='var(--panel)'});
+ if(button){button.style.borderColor='var(--gold)';button.style.background='var(--panel2)'}
+ const select=document.getElementById('planChoice');
+ select.innerHTML=planOptions[key].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+ document.getElementById('aircraftFields').style.display=key==='aircraft'?'grid':'none';
+ document.getElementById('planAnswer').textContent='تم اختيار: '+planLabels[key]+'. اختر التفضيل ثم اعرض الإجابة.';
+}
+
+function submitPlan(){
+ if(!selectedPlan){
+  document.getElementById('planAnswer').textContent='اختر نوع المساعدة أولًا.';
+  return;
+ }
+ const dest=document.getElementById('planDestination').value.trim()||'وجهتك المختارة';
+ const days=document.getElementById('planDays').value;
+ const people=document.getElementById('planPeople').value;
+ const budget=document.getElementById('planBudget').value;
+ const currency=document.getElementById('planCurrency').value;
+ const style=document.getElementById('planStyle').value;
+ const choice=document.getElementById('planChoice');
+ const choiceText=choice.options[choice.selectedIndex]?.text||'اختيار عام';
+
+ const advice={
+ family:'اختر أنشطة تناسب المسافرين واجمع بين الترفيه والراحة.',
+ hotel:'قارن موقع الفندق وتقييماته وسياسة الإلغاء ورسوم الإضافات.',
+ flight:'قارن السعر النهائي ومدة الرحلة والتوقفات وسياسة الأمتعة.',
+ visa:'راجع الموقع الحكومي الرسمي لمعرفة شروط الدخول والوثائق والرسوم.',
+ food:'راجع تقييمات المطاعم وقوائم الطعام ومواقعها وساعات عملها.',
+ weather:'تحقق من توقعات الطقس قبل السفر وجهّز ملابس مناسبة.',
+ destination:'اختر المعالم بحسب اهتماماتك واجمع الأماكن القريبة في اليوم نفسه.',
+ saving:'قسّم الميزانية إلى طيران وسكن وطعام وتنقل وأنشطة واترك مبلغًا احتياطيًا.',
+ safety:'احتفظ بنسخ آمنة من الوثائق وتعرّف على أرقام الطوارئ.',
+ aircraft:'تختلف تجهيزات المقصورة بحسب الطائرة والرحلة ودرجة السفر. تحقق من شركة الطيران.'
+ };
+
+ let details='';
+ if(selectedPlan==='aircraft'){
+  details='<p>شركة الطيران: '+escapeHtml(document.getElementById('airlineName').value||'غير محددة')+
+  '<br>رقم الرحلة: '+escapeHtml(document.getElementById('airlineFlightNo').value||'غير محدد')+
+  '<br>درجة السفر: '+escapeHtml(document.getElementById('cabinClass').value)+
+  '<br>المعلومة المطلوبة: '+escapeHtml(document.getElementById('cabinQuestion').value)+'</p>';
+ }
+
+ const budgetText=budget
+  ? '<p><b>الميزانية المدخلة:</b> '+escapeHtml(budget)+' '+escapeHtml(currency)+'</p>'
+  : '<p>لم تُحدد ميزانية بعد.</p>';
+
+ document.getElementById('planAnswer').innerHTML=
+  '<h3>خطتك المبدئية: '+escapeHtml(planLabels[selectedPlan])+'</h3>'+
+  '<p><b>الوجهة:</b> '+escapeHtml(dest)+
+  '<br><b>المدة:</b> '+escapeHtml(days)+' أيام'+
+  '<br><b>المسافرون:</b> '+escapeHtml(people)+
+  '<br><b>نوع الرحلة:</b> '+escapeHtml(style)+
+  '<br><b>تفضيلك:</b> '+escapeHtml(choiceText)+'</p>'+
+  '<h3>إرشادات مقترحة</h3><p>'+advice[selectedPlan]+'</p>'+
+  details+budgetText+
+  '<p><b>الخطوة التالية:</b> أدخل التكاليف الفعلية في حاسبة الميزانية.</p>'+
+  '<p class="hint">هذه إرشادات عامة وليست بيانات حية. تحقق من المعلومات من الجهات الرسمية ومزودي الخدمة.</p>';
+}
+
+
+fillCurrencies();renderTrips();renderPacking();
+
+// V5: Countries encyclopedia using REST Countries API
+let allCountries=[];let countriesLoading=false;
+const countryCacheKey='daleelak_v5_countries';
+function countryName(c){return c.translations?.ara?.common||c.name?.common||'—'}
+async function loadCountries(force=false){
+ const box=document.getElementById('countryList');if(!box)return;
+ if(allCountries.length&&!force){renderCountryList();return}if(countriesLoading)return;countriesLoading=true;
+ document.getElementById('countryCount').textContent='جاري تحميل الدول...';
+ try{
+  const cached=localStorage.getItem(countryCacheKey);if(cached&&!force){allCountries=JSON.parse(cached);renderCountryList();}
+  const r=await fetch('https://restcountries.com/v3.1/all?fields=name,translations,cca2,capital,region,subregion,population,flags,currencies,languages,timezones,maps');if(!r.ok)throw Error('تعذر تحميل قاعدة الدول');
+  const data=await r.json();allCountries=data.sort((a,b)=>countryName(a).localeCompare(countryName(b),'ar'));
+  localStorage.setItem(countryCacheKey,JSON.stringify(allCountries));renderCountryList();
+ }catch(e){if(!allCountries.length){try{allCountries=JSON.parse(localStorage.getItem(countryCacheKey)||'[]');}catch(_){}}renderCountryList();if(!allCountries.length)box.innerHTML='<p class="muted">تعذر تحميل الدول. تحقق من الإنترنت ثم حاول مجددًا.</p>'}
+ finally{countriesLoading=false}
+}
+function renderCountryList(){
+ const q=(document.getElementById('countrySearch')?.value||'').trim().toLowerCase();const region=document.getElementById('continentFilter')?.value||'';const list=allCountries.filter(c=>(!region||c.region===region)&&(!q||countryName(c).toLowerCase().includes(q)||String(c.name?.common||'').toLowerCase().includes(q)||String(c.cca2||'').toLowerCase()===q));
+ const box=document.getElementById('countryList');if(!box)return;document.getElementById('countryCount').textContent=list.length+' دولة';
+ box.innerHTML=list.slice(0,300).map((c)=>`<button class="country-card" onclick="showCountry('${c.cca2}')"><img src="${c.flags?.svg||c.flags?.png||''}" alt="علم ${escapeHtml(countryName(c))}" loading="lazy"><span><b>${escapeHtml(countryName(c))}</b><small style="display:block;color:var(--muted)">${escapeHtml(c.name?.common||'')} · ${escapeHtml(c.region||'')}</small></span></button>`).join('')||'<p class="muted">لا توجد نتائج مطابقة.</p>';
+}
+function showCountry(code){const c=allCountries.find(x=>x.cca2===code);if(!c)return;const curr=Object.entries(c.currencies||{}).map(([k,v])=>`${k} — ${v.name}${v.symbol?' ('+v.symbol+')':''}`).join('<br>')||'غير متوفر';const langs=Object.values(c.languages||{}).join('، ')||'غير متوفر';const capital=(c.capital||[]).join('، ')||'غير متوفر';const box=document.getElementById('countryDetail');box.style.display='block';box.innerHTML=`<div class="country-detail"><img src="${c.flags?.svg||c.flags?.png||''}" alt="علم الدولة"><div><h2>${escapeHtml(countryName(c))} · ${escapeHtml(c.name?.common||'')}</h2><div class="stat-grid"><div class="stat"><small>العاصمة</small><b>${escapeHtml(capital)}</b></div><div class="stat"><small>القارة</small><b>${escapeHtml(c.region||'—')}</b></div><div class="stat"><small>عدد السكان</small><b>${Number(c.population||0).toLocaleString()}</b></div><div class="stat"><small>اللغات</small><b>${escapeHtml(langs)}</b></div><div class="stat"><small>العملات</small><b>${curr}</b></div><div class="stat"><small>النطاق الزمني</small><b>${escapeHtml((c.timezones||[]).join('، '))}</b></div></div><div class="link-list"><a href="${c.maps?.googleMaps||'https://www.google.com/maps'}" target="_blank" rel="noopener">افتح خريطة الدولة</a><a href="https://www.google.com/search?q=${encodeURIComponent('متطلبات تأشيرة '+(c.name?.common||''))}" target="_blank" rel="noopener">ابحث عن التأشيرة</a><a href="https://www.google.com/search?q=${encodeURIComponent('السياحة في '+(c.name?.common||''))}" target="_blank" rel="noopener">الأماكن السياحية</a><a href="https://www.google.com/search?q=${encodeURIComponent('السفارة السعودية في '+(c.name?.common||''))}" target="_blank" rel="noopener">السفارة السعودية</a></div></div></div><p class="hint">معلومات عامة مسترجعة من قاعدة دول خارجية. العملة المذكورة هي الرسمية المسجلة وليست سعر صرف. متطلبات التأشيرة تعتمد على جنسيتك وتاريخ السفر ويجب تأكيدها من جهة حكومية.</p>`;box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openFlightSearch(){const from=document.getElementById('cmpFrom').value.trim(),to=document.getElementById('cmpTo').value.trim(),dep=document.getElementById('cmpDepart').value,ret=document.getElementById('cmpReturn').value;if(!from||!to||!dep){document.getElementById('compareLinks').textContent='أدخل مدينة المغادرة والوجهة وتاريخ الذهاب.';return}const url='https://www.google.com/travel/flights?q='+encodeURIComponent(`Flights from ${from} to ${to} on ${dep}${ret?' returning '+ret:''}`);window.open(url,'_blank','noopener');document.getElementById('compareLinks').innerHTML='تم فتح بحث الرحلات في Google Flights. <a href="'+url+'" target="_blank" rel="noopener">فتح البحث مرة أخرى</a>'}
+function openHotelSearch(){const to=document.getElementById('cmpTo').value.trim(),dep=document.getElementById('cmpDepart').value,ret=document.getElementById('cmpReturn').value,guests=document.getElementById('cmpGuests').value||1,rooms=document.getElementById('cmpRooms').value||1;if(!to||!dep){document.getElementById('compareLinks').textContent='أدخل الوجهة وتاريخ الوصول.';return}const url='https://www.google.com/travel/search?q='+encodeURIComponent(`Hotels in ${to} check in ${dep} check out ${ret||''} ${guests} guests ${rooms} rooms`);window.open(url,'_blank','noopener');document.getElementById('compareLinks').innerHTML='تم فتح بحث الفنادق. <a href="'+url+'" target="_blank" rel="noopener">فتح البحث مرة أخرى</a>'}
+function openEmergencyLink(type){const country=document.getElementById('emCountry').value.trim()||'الدولة';const nat=document.getElementById('emNationality').value.trim();let q=type==='embassy'?`سفارة ${nat||'بلدي'} في ${country} الموقع الرسمي`:type==='hospital'?`مستشفيات الطوارئ في ${country}`:`أرقام الطوارئ الرسمية الشرطة الإسعاف الإطفاء في ${country}`;window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener')}
+// Add all supported currency codes from the live exchange-rate provider; conversion still validates provider data.
+
+
+function unlockDeveloper(){
+ const pin = [1,2,3,4].map(i=>document.getElementById('devPin'+i).value).join('');
+ const message = document.getElementById('devMessage');
+ if(pin === '0777' || pin === '777'){
+   show('developer');
+ } else {
+   message.textContent = 'الرمز غير صحيح. حاول مرة أخرى.';
+   [1,2,3,4].forEach(i=>document.getElementById('devPin'+i).value='');
+   document.getElementById('devPin1').focus();
+ }
+}
+
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script></body></html>
